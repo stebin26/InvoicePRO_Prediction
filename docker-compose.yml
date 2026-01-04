@@ -1,0 +1,36 @@
+services:
+  auth-service:
+    build: ./services/auth-service
+    ports:
+      - "8000:8000"
+
+  client-service:
+    build: ./services/client-service
+    ports:
+      - "8004:8000"
+
+  invoice-service:
+    build: ./services/invoice-service
+    ports:
+      - "8001:8000"
+
+  payment-service:
+    build: ./services/payment-service
+    ports:
+      - "8002:8000"
+
+  ml-service:
+    build: ./services/ml-service
+    ports:
+      - "8003:8000"
+
+  dashboard-ui:
+    build: ./dashboard-ui
+    ports:
+      - "8501:8501"
+    depends_on:
+      - auth-service
+      - client-service
+      - invoice-service
+      - payment-service
+      - ml-service
